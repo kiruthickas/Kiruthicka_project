@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works | EcoSort AI</title>
+  <meta name="description" content="Learn how EcoSort AI uses a Sequential CNN (Convolutional Neural Network) model to classify garbage images and recommend recycling actions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="EcoSort AI home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 7l-2 3h4l-2-3zM17 7l-2 3h4l-2-3zM12 4l-2 3h4l-2-3z"/>
+          <path d="M5 10v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>
+          <path d="M9 17v3M15 17v3M9 20h6"/>
+        </svg>
+      </span>
+      <span class="brand-name">EcoSort <span class="brand-accent">AI</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link active" href="how-it-works.html">How It Works</a>
+      <a class="nav-link nav-link-cta" href="upload.html">Upload Image</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow eyebrow-center"><span class="eyebrow-dot" aria-hidden="true"></span>The process</p>
+      <h1 class="page-title">How EcoSort AI works</h1>
+      <p class="page-lead">From a photo to a recycling recommendation in three simple steps. Here's what happens behind the scenes.</p>
+    </section>
+
+    <section class="section section-tight-top">
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-card-top">
+            <span class="step-num">01</span>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M4 16l4-4 3 3 5-6 4 5"/>
+                <path d="M14 9h4v4"/>
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+              </svg>
+            </div>
+          </div>
+          <h2 class="step-title">Upload a garbage image</h2>
+          <p class="step-text">Take a photo or choose an image of a waste item from your device. The system accepts common image formats like JPG, PNG, and WEBP.</p>
+          <p class="step-note"><span class="step-note-label">You do:</span> Select a clear image of the item.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card-top">
+            <span class="step-num">02</span>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="6" rx="2"/>
+                <rect x="3" y="14" width="18" height="6" rx="2"/>
+                <path d="M9 7h.01M9 17h.01M15 7h2M15 17h2"/>
+              </svg>
+            </div>
+          </div>
+          <h2 class="step-title">CNN analyzes the image</h2>
+          <p class="step-text">The image is sent to our deep learning model. A Sequential CNN model extracts visual features (edges, shapes, textures) and predicts which waste category the item belongs to.</p>
+          <p class="step-note"><span class="step-note-label">Model does:</span> Classifies the image into one of 6 types.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card-top">
+            <span class="step-num">03</span>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M7 7l-2 3h4l-2-3zM17 7l-2 3h4l-2-3zM12 3l-2 3h4l-2-3z"/>
+                <path d="M5 10v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>
+                <path d="M9 18v2M15 18v2"/>
+              </svg>
+            </div>
+          </div>
+          <h2 class="step-title">Get the result &amp; recycle tip</h2>
+          <p class="step-text">You see the predicted garbage type along with a confidence score and practical advice on how to recycle or dispose of that item responsibly.</p>
+          <p class="step-note"><span class="step-note-label">You get:</span> A clear label and recycling recommendation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="detail-grid">
+        <div class="detail-card detail-card-accent">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>The model</p>
+          <h2 class="section-title section-title-sm">Why a Sequential CNN?</h2>
+          <p class="detail-text">
+            A Sequential CNN (Convolutional Neural Network) is a deep learning model built as a sequence of layers that learn visual patterns from images. Convolution and pooling layers extract important features, and dense layers make the final classification.
+          </p>
+          <p class="detail-text">
+            For this project, a Sequential CNN is trained on garbage images (32x32) to classify waste into six categories. This makes it a good fit for running on a local system while still learning useful image features.
+          </p>
+          <div class="model-pills">
+            <span class="pill">Deep Learning</span>
+            <span class="pill">CNN</span>
+            <span class="pill">Sequential CNN</span>
+            <span class="pill">Image Classification</span>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>The categories</p>
+          <h2 class="section-title section-title-sm">What the model can detect</h2>
+          <p class="detail-text">The classifier is trained on an imbalanced garbage image dataset with six classes:</p>
+          <ul class="class-list">
+            <li><span class="class-dot" style="--dot:#5a8f5a"></span><span class="class-name">Cardboard</span><span class="class-desc">Boxes, packaging</span></li>
+            <li><span class="class-dot" style="--dot:#6a9fb8"></span><span class="class-name">Glass</span><span class="class-desc">Bottles, jars</span></li>
+            <li><span class="class-dot" style="--dot:#8a8f98"></span><span class="class-name">Metal</span><span class="class-desc">Cans, tins</span></li>
+            <li><span class="class-dot" style="--dot:#d4a24a"></span><span class="class-name">Paper</span><span class="class-desc">Sheets, newspapers</span></li>
+            <li><span class="class-dot" style="--dot:#7b8fd4"></span><span class="class-name">Plastic</span><span class="class-desc">Bottles, containers</span></li>
+            <li><span class="class-dot" style="--dot:#a07a6a"></span><span class="class-name">Trash</span><span class="class-desc">Non-recyclable waste</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head section-head-center">
+        <p class="eyebrow eyebrow-center"><span class="eyebrow-dot" aria-hidden="true"></span>Recycling guidance</p>
+        <h2 class="section-title">What you'll learn for each type</h2>
+        <p class="section-lead">Every prediction comes with a practical recommendation so you know the right next step.</p>
+      </div>
+      <div class="tips-grid">
+        <article class="tip-card">
+          <div class="tip-card-head">
+            <span class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>
+            </span>
+            <h3>Cardboard</h3>
+          </div>
+          <p>Flatten boxes, keep them dry, and remove tape or food residue before placing them in the paper/cardboard recycling bin.</p>
+        </article>
+        <article class="tip-card">
+          <div class="tip-card-head">
+            <span class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2h8l1 3v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5l1-3z"/><path d="M7 8h10"/></svg>
+            </span>
+            <h3>Glass</h3>
+          </div>
+          <p>Rinse the container, remove lids or caps, and place it in a glass recycling bin. Reuse jars when possible.</p>
+        </article>
+        <article class="tip-card">
+          <div class="tip-card-head">
+            <span class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 7V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v2"/><path d="M5 7h14v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7z"/></svg>
+            </span>
+            <h3>Metal</h3>
+          </div>
+          <p>Rinse cans, let them dry, and put them in the metal recycling bin. Clean aluminum and steel cans are highly recyclable.</p>
+        </article>
+        <article class="tip-card">
+          <div class="tip-card-head">
+            <span class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5z"/><path d="M14 2v5h5"/></svg>
+            </span>
+            <h3>Paper</h3>
+          </div>
+          <p>Keep paper clean and dry. Recycle newspapers, office paper, and magazines. Avoid recycling greasy or food-soaked paper.</p>
+        </article>
+        <article class="tip-card">
+          <div class="tip-card-head">
+            <span class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2h4l1 2h2v3l-1 13H8L7 7V4h2l1-2z"/></svg>
+            </span>
+            <h3>Plastic</h3>
+          </div>
+          <p>Check the recycling number, rinse the item, and remove food residue. Recycle only the plastic types accepted by your local center.</p>
+        </article>
+        <article class="tip-card">
+          <div class="tip-card-head">
+            <span class="tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13"/></svg>
+            </span>
+            <h3>Trash</h3>
+          </div>
+          <p>This item is likely not recyclable. Dispose of it in the general waste bin, and when possible choose reusable alternatives next time.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section cta-banner">
+      <div class="cta-banner-inner">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>See it in action</p>
+          <h2 class="section-title">Try the classifier yourself</h2>
+          <p class="section-lead section-lead-left">Upload a waste image and let EcoSort AI detect its type and suggest how to recycle it.</p>
+        </div>
+        <a class="btn btn-primary btn-large" href="upload.html">Upload an Image</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">EcoSort <span class="brand-accent">AI</span></span>
+        <p>Smart garbage classification &amp; recycling guidance.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="upload.html">Upload</a>
+      </div>
+      <p class="footer-note">Built with Sequential CNN &bull; Garbage Classification Project</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
